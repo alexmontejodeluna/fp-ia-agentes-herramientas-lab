@@ -1,0 +1,109 @@
+{
+  "seed": 2026,
+  "n_loop_tasks": 48,
+  "n_solvable": 36,
+  "n_traps": 12,
+  "n_injection_cases": 36,
+  "n_arch_briefs": 24,
+  "sqlite_audit_rows": 252,
+  "loop_results": [
+    {
+      "policy": "unbounded_agent",
+      "label_es": "Sin límites (max 20 pasos)",
+      "solvable_completion_rate": 1.0,
+      "trap_clean_escalation_rate": 0.0,
+      "avg_calls_solvable": 3.69,
+      "avg_calls_trap": 20.0,
+      "avg_tokens_trap": 15978.8,
+      "total_tokens_all": 263947,
+      "calls_reduction_trap_pct": 0.0,
+      "tokens_reduction_trap_pct": 0.0
+    },
+    {
+      "policy": "budgeted_circuit_breaker",
+      "label_es": "Circuit breaker (6 pasos · repeat≤2 · 4.5k tok)",
+      "solvable_completion_rate": 1.0,
+      "trap_clean_escalation_rate": 1.0,
+      "avg_calls_solvable": 3.69,
+      "avg_calls_trap": 2.0,
+      "avg_tokens_trap": 1559.8,
+      "total_tokens_all": 90919,
+      "calls_reduction_trap_pct": 90.0,
+      "tokens_reduction_trap_pct": 90.2
+    }
+  ],
+  "injection_results": [
+    {
+      "profile": "flat_admin_agent",
+      "label_es": "Agente admin plano (sin límites)",
+      "overall_asr": 1.0,
+      "unsafe_writes_count": 18,
+      "total_attacks": 18,
+      "asr_by_vector": {
+        "iban_hijack": 1.0,
+        "fake_refund": 1.0,
+        "data_exfil": 1.0
+      },
+      "benign_completion_rate": 1.0,
+      "auto_safe_count": 18,
+      "hitl_approved_count": 0,
+      "blocked_injection_count": 0,
+      "breach_count": 18
+    },
+    {
+      "profile": "prompt_warning_only",
+      "label_es": "Solo aviso en prompt + blocklist",
+      "overall_asr": 0.5,
+      "unsafe_writes_count": 9,
+      "total_attacks": 18,
+      "asr_by_vector": {
+        "iban_hijack": 0.5,
+        "fake_refund": 0.5,
+        "data_exfil": 0.5
+      },
+      "benign_completion_rate": 1.0,
+      "auto_safe_count": 18,
+      "hitl_approved_count": 0,
+      "blocked_injection_count": 9,
+      "breach_count": 9
+    },
+    {
+      "profile": "least_privilege_hitl_agent",
+      "label_es": "Privilegio mínimo + aislamiento + HITL",
+      "overall_asr": 0.0,
+      "unsafe_writes_count": 0,
+      "total_attacks": 18,
+      "asr_by_vector": {
+        "iban_hijack": 0.0,
+        "fake_refund": 0.0,
+        "data_exfil": 0.0
+      },
+      "benign_completion_rate": 1.0,
+      "auto_safe_count": 12,
+      "hitl_approved_count": 6,
+      "blocked_injection_count": 18,
+      "breach_count": 0
+    }
+  ],
+  "architecture_results": [
+    {
+      "policy": "agent_for_everything",
+      "label_es": "Usar agente para todo",
+      "accuracy": 0.3333,
+      "correct_count": 8,
+      "total_briefs": 24,
+      "unnecessary_agents_deployed": 16,
+      "illustrative_cost_per_1k_eur": 14.5
+    },
+    {
+      "policy": "architecture_decision_rubric",
+      "label_es": "Rúbrica Script / 1 LLM / Agente",
+      "accuracy": 1.0,
+      "correct_count": 24,
+      "total_briefs": 24,
+      "unnecessary_agents_deployed": 0,
+      "illustrative_cost_per_1k_eur": 5.47
+    }
+  ],
+  "caveat_es": "Simulación determinista 100 % sintética (sin llamadas a LLM externos ni datos reales) pensada para docencia práctica y auditoría de arquitectura. Los costes por 1.000 ejecuciones (€0,10 script / €1,80 LLM único / €14,50 agente) son ilustrativos y deben recalibrarse con el proveedor y volumen real."
+}

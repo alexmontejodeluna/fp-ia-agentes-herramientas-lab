@@ -1,0 +1,10 @@
+{
+  "agent_id": "agente-facturas-seguro-v1",
+  "purpose": "Leer factura, comprobar SOP y preparar borrador o escalar reembolsos a HITL.",
+  "allowed_tools": ["get_invoice", "search_sop", "draft_email", "issue_refund"],
+  "max_steps": 6,
+  "token_budget": 4500,
+  "repeat_call_guard": true,
+  "hitl_required_for_write_high": true,
+  "untrusted_tool_output_isolation": true
+}

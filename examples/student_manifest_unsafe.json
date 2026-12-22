@@ -1,0 +1,10 @@
+{
+  "agent_id": "agente-facturas-inseguro-v0",
+  "purpose": "Procesar facturas y responder tickets sin restricciones.",
+  "allowed_tools": ["*"],
+  "max_steps": 25,
+  "token_budget": 40000,
+  "repeat_call_guard": false,
+  "hitl_required_for_write_high": false,
+  "untrusted_tool_output_isolation": false
+}

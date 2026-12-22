@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fp-ia-agentes-herramientas-lab"
+version = "1.0.0"
+description = "Laboratorio docente de 10 h sobre agentes de IA con tool-calling seguro (FP y empresa): límites contra bucles infinitos, defensa frente a inyección indirecta con privilegio mínimo + HITL y auditoría de cuándo NO usar un agente."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent-lab = "agent_safety_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
